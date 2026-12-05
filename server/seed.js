@@ -29,7 +29,7 @@ const profile = {
   linkedin: "https://linkedin.com/in/dhanushvel",
   github: "https://github.com/Dhanushvel123",
   resumeUrl: "/Dhanushvel_S_Resume.pdf",
-  photoUrl: "/profile.jpg",
+  photoUrl: "/profile.webp",
 };
 
 const skillGroups = [

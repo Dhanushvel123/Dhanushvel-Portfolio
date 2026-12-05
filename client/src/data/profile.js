@@ -3,7 +3,7 @@
 
 export const profile = {
   name: "Dhanushvel S",
-    photo: "/profile.jpg",
+    photo: "/profile.webp",
   role: "MERN Full-Stack Developer",
   email: "vdhanush480@gmail.com",
   phone: "+91 7010641265",

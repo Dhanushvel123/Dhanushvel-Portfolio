@@ -45,6 +45,10 @@ export function SiteProvider({ children }) {
   const [site, setSite] = useState(null);
 
   useEffect(() => {
+    // A sleeping free server can take a minute to wake up. After 2.5 s show the
+    // static content, then swap in the database content when it arrives.
+    const timer = setTimeout(() => setSite((current) => current ?? fallback), 2500);
+
     Promise.allSettled([
       fetchProfile(),
       fetchSkills(),
@@ -60,6 +64,8 @@ export function SiteProvider({ children }) {
         })
       )
     );
+
+    return () => clearTimeout(timer);
   }, []);
 
   // Wait for the first response so edited text never flashes the old version.

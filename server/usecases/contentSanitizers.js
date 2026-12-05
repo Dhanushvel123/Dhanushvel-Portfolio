@@ -12,7 +12,7 @@ const list = (value, separator) =>
     .map((item) => String(item).trim())
     .filter(Boolean);
 
-// Allows http(s) links and site-relative paths such as /profile.jpg (but not //host).
+// Allows http(s) links and site-relative paths such as /profile.webp (but not //host).
 const link = (value, label) => {
   const url = String(value ?? "").trim();
   if (!url) return "";

@@ -1,25 +1,23 @@
 import fs from "fs";
 import path from "path";
 import multer from "multer";
-import crypto from "crypto";
 import { fileURLToPath } from "url";
 import { HttpError } from "./httpError.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+// Kept so older /uploads links keep working locally. New uploads go to Cloudinary.
 export const uploadDir = path.join(__dirname, "..", "uploads");
 fs.mkdirSync(uploadDir, { recursive: true });
 
-const extensions = { "image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp" };
+const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
 
+// Files are held in memory and streamed to Cloudinary, never saved to the server disk.
 export const upload = multer({
-  storage: multer.diskStorage({
-    destination: uploadDir,
-    filename: (_req, file, cb) =>
-      cb(null, `${Date.now()}-${crypto.randomBytes(4).toString("hex")}${extensions[file.mimetype]}`),
-  }),
+  storage: multer.memoryStorage(),
   limits: { fileSize: 3 * 1024 * 1024 },
   fileFilter: (_req, file, cb) =>
-    extensions[file.mimetype]
+    allowedTypes.includes(file.mimetype)
       ? cb(null, true)
       : cb(new HttpError(400, "Only JPG, PNG or WebP images are allowed")),
 });

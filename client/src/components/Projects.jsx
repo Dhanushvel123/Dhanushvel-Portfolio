@@ -5,11 +5,18 @@ import { fetchProjects, assetUrl } from "../api/api.js";
 const CATEGORIES = ["All", "Full-Stack", "Frontend"];
 
 function ProjectCard({ project }) {
+  const [imageFailed, setImageFailed] = useState(false);
+
   return (
     <article className="project-card">
       <div className="project-media">
-        {project.imageUrl ? (
-          <img src={assetUrl(project.imageUrl)} alt={`${project.title} screenshot`} loading="lazy" />
+        {project.imageUrl && !imageFailed ? (
+          <img
+            src={assetUrl(project.imageUrl)}
+            alt={`${project.title} screenshot`}
+            loading="lazy"
+            onError={() => setImageFailed(true)}
+          />
         ) : (
           <span className="project-initial" aria-hidden="true">
             {project.title.charAt(0)}

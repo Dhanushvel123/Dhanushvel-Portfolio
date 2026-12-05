@@ -1,0 +1,12 @@
+import mongoose from "mongoose";
+
+const skillSchema = new mongoose.Schema(
+  {
+    group: { type: String, required: true, trim: true, maxlength: 60 },
+    name: { type: String, required: true, trim: true, maxlength: 60 },
+    order: { type: Number, default: 0 },
+  },
+  { timestamps: true }
+);
+
+export default mongoose.model("Skill", skillSchema);

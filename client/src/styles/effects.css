@@ -1,0 +1,182 @@
+/* Hover and interaction effects. Loaded last so these rules win. */
+
+/* Buttons */
+.btn {
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+.btn:not(:disabled):active {
+  transform: translateY(0);
+}
+
+.btn-primary:not(:disabled):hover {
+  box-shadow: 0 10px 20px -10px var(--btn);
+}
+
+.btn-ghost:not(:disabled):hover {
+  box-shadow: 0 8px 18px -12px rgba(16, 24, 40, 0.5);
+}
+
+/* Navbar */
+.nav-logo span {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.nav-logo:hover span {
+  transform: translateY(-3px);
+}
+
+.nav-links a:not(.btn) {
+  position: relative;
+}
+
+.nav-links a:not(.btn)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.nav-links a:not(.btn):hover::after {
+  transform: scaleX(1);
+}
+
+/* Hero */
+.hero-links a {
+  transition: transform 0.2s, background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.hero-links a:hover {
+  transform: translateY(-3px);
+  background: var(--btn);
+  border-color: var(--btn);
+  color: #fff;
+}
+
+/* Skills */
+.skill-group {
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.skill-group:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 18px 32px -22px rgba(16, 24, 40, 0.5);
+}
+
+.chip {
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.skill-chips .chip:hover {
+  background: var(--btn);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.project-stack .chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Experience and education */
+.timeline-item::before {
+  transition: transform 0.25s ease;
+}
+
+.timeline-item:hover::before {
+  transform: scale(1.35);
+}
+
+.edu-item {
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.edu-item:hover {
+  transform: translateX(6px);
+  border-color: var(--accent);
+}
+
+/* Projects */
+.filter-tab {
+  transition: transform 0.2s, border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.filter-tab:hover {
+  transform: translateY(-2px);
+}
+
+.project-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 40px -24px rgba(16, 24, 40, 0.55);
+}
+
+.project-media {
+  overflow: hidden;
+}
+
+.project-media img {
+  transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-media img {
+  transform: scale(1.06);
+}
+
+.project-initial {
+  transition: transform 0.3s ease;
+}
+
+.project-card:hover .project-initial {
+  transform: scale(1.12);
+}
+
+.project-links a {
+  transition: gap 0.2s ease;
+}
+
+.project-links a:hover {
+  gap: 0.7rem;
+  text-decoration: none;
+}
+
+/* Contact */
+.contact-icon {
+  transition: transform 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.contact-list a:hover .contact-icon {
+  transform: scale(1.08);
+  background: var(--btn);
+  color: #fff;
+}
+
+/* Admin */
+.admin-table tbody tr {
+  transition: background-color 0.15s;
+}
+
+.admin-table tbody tr:hover {
+  background: var(--paper);
+}
+
+@media (max-width: 860px) {
+  .nav-links a:not(.btn)::after {
+    display: none;
+  }
+}

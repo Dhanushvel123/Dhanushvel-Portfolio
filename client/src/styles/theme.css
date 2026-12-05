@@ -1,0 +1,116 @@
+/* ---------- Theme tokens ---------- */
+:root {
+  --btn: #2457f5;
+  --btn-hover: #1a41c4;
+  --on-ink: #ffffff;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e8edf7;
+  --ink-soft: #9fadc9;
+  --paper: #0b1220;
+  --surface: #121b30;
+  --line: #25314d;
+  --accent: #7b9bff;
+  --accent-dark: #b3c3ff;
+  --accent-tint: #1b2a52;
+  --danger: #ff8a80;
+  --on-ink: #0b1220;
+}
+
+body {
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Elements that used fixed colours in the light theme */
+.btn-primary {
+  background: var(--btn);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--btn-hover);
+}
+
+.nav {
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+}
+
+.filter-tab.active,
+.project-badge {
+  color: var(--on-ink);
+}
+
+:root[data-theme="dark"] .btn-danger {
+  border-color: #5a2a2a;
+}
+
+:root[data-theme="dark"] .btn-danger:hover {
+  background: #2a1517;
+}
+
+:root[data-theme="dark"] .notice-success {
+  background: #0f2e24;
+  color: #7ee0b5;
+}
+
+:root[data-theme="dark"] .notice-error {
+  background: #2d1618;
+  color: #ff9a92;
+}
+
+:root[data-theme="dark"] .skeleton {
+  background: linear-gradient(90deg, #16213a 25%, #1d2a47 50%, #16213a 75%);
+  background-size: 200% 100%;
+}
+
+:root[data-theme="dark"] .project-media {
+  background: linear-gradient(135deg, #1b2a52, #16213a);
+}
+
+/* ---------- Navbar layout with the theme button ---------- */
+.nav-links {
+  margin-left: auto;
+  margin-right: 1rem;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.theme-toggle svg {
+  transition: transform 0.4s ease;
+}
+
+.theme-toggle:hover svg {
+  transform: rotate(25deg);
+}
+
+@media (max-width: 860px) {
+  .nav-links {
+    margin: 0;
+  }
+}

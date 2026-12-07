@@ -137,3 +137,9 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Required-field marker */
+.field label.req::after {
+  content: " *";
+  color: var(--danger);
+}

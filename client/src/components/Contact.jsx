@@ -85,13 +85,13 @@ export default function Contact() {
           <form className="form" onSubmit={onSubmit} noValidate>
             <div className="form-row">
               <div className="field">
-                <label htmlFor="name">Name</label>
-                <input id="name" name="name" value={values.name} onChange={onChange} autoComplete="name" />
+               <label htmlFor="name" className="req">Name</label>
+               <input id="name" name="name" value={values.name} onChange={onChange} autoComplete="name" aria-required="true" />
                 {errors.name && <span className="field-error">{errors.name}</span>}
               </div>
               <div className="field">
-                <label htmlFor="email">Email</label>
-                <input id="email" name="email" type="email" value={values.email} onChange={onChange} autoComplete="email" />
+                <label htmlFor="email" className="req">Email</label>
+                <input id="email" name="email" type="email" value={values.email} onChange={onChange} autoComplete="email" aria-required="true" />
                 {errors.email && <span className="field-error">{errors.email}</span>}
               </div>
             </div>
@@ -102,8 +102,8 @@ export default function Contact() {
             </div>
 
             <div className="field">
-              <label htmlFor="message">Message</label>
-              <textarea id="message" name="message" value={values.message} onChange={onChange} />
+             <label htmlFor="message" className="req">Message</label>
+  <textarea id="message" name="message" value={values.message} onChange={onChange} aria-required="true" />
               {errors.message && <span className="field-error">{errors.message}</span>}
             </div>
 

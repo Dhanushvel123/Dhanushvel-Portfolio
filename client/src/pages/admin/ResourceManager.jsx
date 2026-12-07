@@ -53,7 +53,9 @@ function ItemModal({ item, initial, fields, resource, noun, splitOnCreate, sugge
         <form className="form" onSubmit={onSubmit}>
           {fields.map((f) => (
             <div className="field" key={f.name}>
-              <label htmlFor={`f-${f.name}`}>{f.label}</label>
+             <label htmlFor={`f-${f.name}`} className={f.required ? "req" : undefined}>
+  {f.label}
+</label>
               {f.type === "textarea" ? (
                 <textarea
                   id={`f-${f.name}`}

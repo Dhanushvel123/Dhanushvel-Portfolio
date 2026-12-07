@@ -10,8 +10,8 @@ const splitList = (value, separator) => {
 const cleanUrl = (value, label) => {
   const url = String(value ?? "").trim();
   if (!url) return "";
-  if (url.startsWith("/uploads/") || /^https?:\/\//i.test(url)) return url;
-  throw new HttpError(400, `${label} must start with http:// or https://`);
+  if (/^https?:\/\//i.test(url) || /^\/(?!\/)/.test(url)) return url;
+  throw new HttpError(400, `${label} must start with http://, https:// or /`);
 };
 
 const sanitize = (input = {}) => {
